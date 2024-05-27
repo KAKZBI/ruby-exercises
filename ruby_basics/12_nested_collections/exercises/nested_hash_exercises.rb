@@ -7,7 +7,8 @@ def find_language_information(languages, language_name)
   #   ruby: { initial_release: 'December 25, 1996', is_beautiful?: true },
   #   javascript: { initial_release: 'December 4, 1995', is_beautiful?: false }
   # }
-  languages.select{|name, details| details if name== language_name}.collect{|lang, details| details}[0]
+  # languages.select{|name, details| details if name== language_name}.collect{|lang, details| details}[0]
+  languages[language_name]
 end
 
 def add_information_about_language(languages, language_name, info_key, info_value)

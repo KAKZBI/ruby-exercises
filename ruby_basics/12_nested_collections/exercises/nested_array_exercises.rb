@@ -46,14 +46,14 @@ end
 
 def count_empty_seats(chart)
   # take a chart and return the number of empty (nil) seats in it
-  num = 0
-  chart.flatten.each do |item|
-      if item == nil
-          num += 1
-      end
-  end
-  num
-
+  # num = 0
+  # chart.flatten.each do |item|
+  #     if item == nil
+  #         num += 1
+  #     end
+  # end
+  # num
+  chart.flatten.length - chart.flatten.compact.length
   # NOTE: `chart` should **not** be mutated
 end
 
@@ -71,8 +71,7 @@ def find_favorite(array_of_hash_objects)
 
   # TIP: there will only be a maximum of one hash in the array that will
   # return true to the :is_my_favorite? key
-  best = array_of_hash_objects.select do |lang|
-    lang[:is_my_favorite?]==true
-  end
-  best[0]
+  array_of_hash_objects.select do |lang|
+    lang[:is_my_favorite?]#==true
+  end[0]
 end
